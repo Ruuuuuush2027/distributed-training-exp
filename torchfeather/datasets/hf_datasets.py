@@ -1,3 +1,5 @@
+import glob
+import os
 from collections.abc import Callable
 from functools import partial
 from typing import Any
@@ -28,6 +30,16 @@ def _load_fineweb_dataset(dataset_path: str, split: str):
     )
 
 
+def _load_local_parquet_dataset(dataset_path: str):
+    # A local directory of parquet shards, e.g. one shard of FineWeb's sample-10BT
+    # downloaded ahead of time. This keeps quick experiments independent of
+    # Hub availability and keeps network time out of the throughput numbers.
+    files = sorted(glob.glob(os.path.join(dataset_path, "**", "*.parquet"), recursive=True))
+    if not files:
+        raise FileNotFoundError(f"No parquet files found under '{dataset_path}'")
+    return load_dataset("parquet", data_files=files, split="train", streaming=True)
+
+
 def _process_pretrain_record(sample: dict[str, Any]) -> str:
     return sample["text"]
 
@@ -36,6 +48,11 @@ DATASETS = {
     "fineweb": DatasetConfig(
         path="HuggingFaceFW/fineweb",
         loader=partial(_load_fineweb_dataset, split="train"),
+        sample_processor=_process_pretrain_record,
+    ),
+    "fineweb_local": DatasetConfig(
+        path="./data/fineweb",
+        loader=_load_local_parquet_dataset,
         sample_processor=_process_pretrain_record,
     ),
 }

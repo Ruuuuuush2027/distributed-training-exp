@@ -1,0 +1,266 @@
+run=tiny_fsdp_ep__2n1g nodes=b02-[15,20] head=b02-15:28353
+NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB
+NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB
+2026-12-09 12:44:39.130 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:88 - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=2, cp=1, tp=1, ep=2, etp=1
+2026-12-09 12:44:39.137 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:142 - Successfully created meshes with active dimensions: ['batch', 'loss', 'fsdp', 'ep']
+2026-12-09 12:44:39.138 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Initial GC collection took 0.00 seconds
+2026-12-09 12:44:39.142 | INFO     | torchfeather.components.tokenizer:_load_tokenizer_from_path:43 - Loading tokenizer from tokenizer.json
+2026-12-09 12:44:39.254 | INFO     | torchfeather.datasets.hf_datasets:_validate_dataset:66 - Preparing fineweb_local dataset from ./data/fineweb
+2026-12-09 12:44:39.279 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:242 - Building logger
+2026-12-09 12:44:39.279 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:249 - Logging decision: should_log=False
+2026-12-09 12:44:39.279 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:252 - Returning BaseLogger due to should_log=False
+2026-12-09 12:44:39.279 | INFO     | torchfeather.components.metrics:build_device_memory_monitor:129 - CUDA capacity: NVIDIA A100-PCIE-40GB with 39.49GiB memory
+2026-12-09 12:44:39.279 | INFO     | torchfeather.model.model_args:get_nparams_and_flops:67 - Total parameter count: dense 110,498,816, sparse 14,610,432, active 115,377,152
+2026-12-09 12:44:39.279 | INFO     | __main__:__init__:144 - Model total parameters: 125,109,248
+2026-12-09 12:44:39.344 | INFO     | torchfeather.model.parallelize:parallelize_deepseekv3:148 - Applied FSDP to the model
+2026-12-09 12:44:41.181 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:88 - Building device mesh with parallelism: pp=1, dp_replicate=1, dp_shard=2, cp=1, tp=1, ep=2, etp=1
+2026-12-09 12:44:41.188 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:142 - Successfully created meshes with active dimensions: ['batch', 'loss', 'fsdp', 'ep']
+2026-12-09 12:44:41.188 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Initial GC collection took 0.00 seconds
+2026-12-09 12:44:41.192 | INFO     | torchfeather.components.tokenizer:_load_tokenizer_from_path:43 - Loading tokenizer from tokenizer.json
+2026-12-09 12:44:41.304 | INFO     | torchfeather.datasets.hf_datasets:_validate_dataset:66 - Preparing fineweb_local dataset from ./data/fineweb
+2026-12-09 12:44:41.437 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:242 - Building logger
+2026-12-09 12:44:41.437 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:249 - Logging decision: should_log=True
+2026-12-09 12:44:41.443 | INFO     | torchfeather.components.metrics:__init__:185 - Writing metrics to output/tiny_fsdp_ep__2n1g/metrics/20261209-2044/metrics.jsonl
+2026-12-09 12:44:41.443 | INFO     | torchfeather.components.metrics:build_device_memory_monitor:129 - CUDA capacity: NVIDIA A100-PCIE-40GB with 39.49GiB memory
+2026-12-09 12:44:41.443 | INFO     | torchfeather.model.model_args:get_nparams_and_flops:67 - Total parameter count: dense 110,498,816, sparse 14,610,432, active 115,377,152
+2026-12-09 12:44:41.443 | INFO     | __main__:__init__:144 - Model total parameters: 125,109,248
+2026-12-09 12:44:41.485 | INFO     | torchfeather.model.parallelize:parallelize_deepseekv3:148 - Applied FSDP to the model
+2026-12-09 12:44:41.890 | INFO     | __main__:__init__:206 - Peak FLOPS used for computing MFU: 3.120e+14
+2026-12-09 12:44:41.889 | INFO     | __main__:__init__:206 - Peak FLOPS used for computing MFU: 3.120e+14
+2026-12-09 12:44:41.890 | INFO     | __main__:__init__:208 - CUDA memory usage for model: 0.25GiB(0.62%)
+2026-12-09 12:44:41.889 | INFO     | __main__:__init__:208 - CUDA memory usage for model: 0.25GiB(0.62%)
+2026-12-09 12:44:41.892 | INFO     | torchfeather.distributed.utils:maybe_enable_amp:193 - Mixed precision training is handled by fully_shard
+2026-12-09 12:44:41.892 | INFO     | __main__:__init__:252 - Trainer is initialized with local batch size 8, global batch size 16, gradient accumulation steps 1, sequence length 1024, total steps 400 (warmup 30)
+2026-12-09 12:44:41.891 | INFO     | torchfeather.distributed.utils:maybe_enable_amp:193 - Mixed precision training is handled by fully_shard
+2026-12-09 12:44:41.891 | INFO     | __main__:__init__:252 - Trainer is initialized with local batch size 8, global batch size 16, gradient accumulation steps 1, sequence length 1024, total steps 400 (warmup 30)
+2026-12-09 12:44:41.892 | INFO     | __main__:train:490 - Training starts at step 1
+2026-12-09 12:44:41.891 | INFO     | __main__:train:490 - Training starts at step 1
+/tmp/SLURM_15948353/tmp5i_veb79/cuda_utils.c:7:10: fatal error: Python.h: No such file or directory
+    7 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 595, in <module>
+[rank1]:     trainer.train()
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+[rank1]:     return f(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 511, in train
+[rank1]:     self.train_step(data_iterator)
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 416, in train_step
+[rank1]:     loss = self.forward_backward_step(input_dict, labels, global_valid_tokens)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 374, in forward_backward_step
+[rank1]:     pred = model_parts[0](inputs, **extra_inputs, **extra_kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank1]:     return inner()
+[rank1]:            ^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1833, in inner
+[rank1]:     result = forward_call(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/model.py", line 450, in forward
+[rank1]:     h = layer(h, self.freqs_cis)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank1]:     return inner()
+[rank1]:            ^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1833, in inner
+[rank1]:     result = forward_call(*args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/model.py", line 363, in forward
+[rank1]:     x = x + self.moe(self.ffn_norm(x))
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/moe.py", line 388, in forward
+[rank1]:     routed_output = self.experts(routed_input, num_tokens_per_expert)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank1]:     return inner()
+[rank1]:            ^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1822, in inner
+[rank1]:     args_result = hook(self, args)
+[rank1]:                   ^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/tensor/_api.py", line 1096, in <lambda>
+[rank1]:     lambda mod, inputs: input_fn(mod, inputs, device_mesh)
+[rank1]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/distributed/expert_parallel.py", line 224, in _token_dispatch
+[rank1]:     ) = _permute(
+[rank1]:         ^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/utils.py", line 39, in _permute
+[rank1]:     ) = generate_permute_indices(
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[rank1]:     return fn(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/kernels.py", line 165, in generate_permute_indices
+[rank1]:     permuted_indices = fill_indices_wrapper(
+[rank1]:                        ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/kernels.py", line 83, in fill_indices_wrapper
+[rank1]:     _fill_indices_kernel[grid](
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+[rank1]:     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+[rank1]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
+[rank1]:     device = driver.active.get_current_device()
+[rank1]:              ^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
+[rank1]:     self._active = self.default
+[rank1]:                    ^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
+[rank1]:     self._default = _create_driver()
+[rank1]:                     ^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
+[rank1]:     return active_drivers[0]()
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
+[rank1]:     self.utils = CudaUtils()  # TODO: make static
+[rank1]:                  ^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+[rank1]:     mod = compile_module_from_src(
+[rank1]:           ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
+[rank1]:     so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/build.py", line 48, in _build
+[rank1]:     subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+[rank1]:   File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+[rank1]:     raise CalledProcessError(retcode, cmd)
+[rank1]: subprocess.CalledProcessError: Command '['/apps/generic/gcc/13.3.0/bin/gcc', '/tmp/SLURM_15948353/tmp5i_veb79/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/SLURM_15948353/tmp5i_veb79/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/scratch1/mojiang/distributed-training-exp/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-L/lib', '-I/scratch1/mojiang/distributed-training-exp/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/SLURM_15948353/tmp5i_veb79', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+Exception ignored in: <generator object Parquet._generate_tables at 0x7f0f11efb740>
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/datasets/packaged_modules/parquet/parquet.py", line 182, in _generate_tables
+AttributeError: 'NoneType' object has no attribute 'ArrowInvalid'
+/tmp/SLURM_15948353/tmp_vz_h8gv/cuda_utils.c:7:10: fatal error: Python.h: No such file or directory
+    7 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 595, in <module>
+[rank0]:     trainer.train()
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+[rank0]:     return f(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 511, in train
+[rank0]:     self.train_step(data_iterator)
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 416, in train_step
+[rank0]:     loss = self.forward_backward_step(input_dict, labels, global_valid_tokens)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/train.py", line 374, in forward_backward_step
+[rank0]:     pred = model_parts[0](inputs, **extra_inputs, **extra_kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1833, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/model.py", line 450, in forward
+[rank0]:     h = layer(h, self.freqs_cis)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1833, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/model.py", line 363, in forward
+[rank0]:     x = x + self.moe(self.ffn_norm(x))
+[rank0]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/moe.py", line 388, in forward
+[rank0]:     routed_output = self.experts(routed_input, num_tokens_per_expert)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1885, in _call_impl
+[rank0]:     return inner()
+[rank0]:            ^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1822, in inner
+[rank0]:     args_result = hook(self, args)
+[rank0]:                   ^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/tensor/_api.py", line 1096, in <lambda>
+[rank0]:     lambda mod, inputs: input_fn(mod, inputs, device_mesh)
+[rank0]:                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/distributed/expert_parallel.py", line 224, in _token_dispatch
+[rank0]:     ) = _permute(
+[rank0]:         ^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/utils.py", line 39, in _permute
+[rank0]:     ) = generate_permute_indices(
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+[rank0]:     return fn(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/kernels.py", line 165, in generate_permute_indices
+[rank0]:     permuted_indices = fill_indices_wrapper(
+[rank0]:                        ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/torchfeather/model/moe/kernels.py", line 83, in fill_indices_wrapper
+[rank0]:     _fill_indices_kernel[grid](
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/jit.py", line 370, in <lambda>
+[rank0]:     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+[rank0]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/jit.py", line 700, in run
+[rank0]:     device = driver.active.get_current_device()
+[rank0]:              ^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 28, in active
+[rank0]:     self._active = self.default
+[rank0]:                    ^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 22, in default
+[rank0]:     self._default = _create_driver()
+[rank0]:                     ^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/driver.py", line 10, in _create_driver
+[rank0]:     return active_drivers[0]()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 720, in __init__
+[rank0]:     self.utils = CudaUtils()  # TODO: make static
+[rank0]:                  ^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/backends/nvidia/driver.py", line 62, in __init__
+[rank0]:     mod = compile_module_from_src(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/build.py", line 93, in compile_module_from_src
+[rank0]:     so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [])
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/triton/runtime/build.py", line 48, in _build
+[rank0]:     subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+[rank0]:   File "/usr/lib64/python3.12/subprocess.py", line 413, in check_call
+[rank0]:     raise CalledProcessError(retcode, cmd)
+[rank0]: subprocess.CalledProcessError: Command '['/apps/generic/gcc/13.3.0/bin/gcc', '/tmp/SLURM_15948353/tmp_vz_h8gv/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/SLURM_15948353/tmp_vz_h8gv/cuda_utils.cpython-312-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/scratch1/mojiang/distributed-training-exp/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-L/lib', '-I/scratch1/mojiang/distributed-training-exp/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include', '-I/tmp/SLURM_15948353/tmp_vz_h8gv', '-I/usr/include/python3.12']' returned non-zero exit status 1.
+Exception ignored in: <generator object Parquet._generate_tables at 0x7f7917787480>
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/datasets/packaged_modules/parquet/parquet.py", line 182, in _generate_tables
+AttributeError: 'NoneType' object has no attribute 'ArrowInvalid'
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-09T13:14:50.830] error: *** STEP 15948353.1 ON b02-15 CANCELLED AT 2026-12-09T13:14:50 DUE TO TIME LIMIT ***
+[2026-12-09T13:14:50.830] error: *** JOB 15948353 ON b02-15 CANCELLED AT 2026-12-09T13:14:50 DUE TO TIME LIMIT ***
+--- Logging error ---
+--- Logging error ---

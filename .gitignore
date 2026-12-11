@@ -44,3 +44,10 @@ Sessionx.vim
 
 # worktrees
 .worktrees
+
+# job scripts (cluster-specific, kept out of git)
+jobs/
+.venv
+
+# experiment results are tracked, including NCCL logs (overrides *.log above)
+!output/**

@@ -1,6 +1,7 @@
 import contextlib
 import os
 import signal
+import sys
 import time
 from collections.abc import Callable, Iterable, Iterator
 from datetime import timedelta
@@ -574,6 +575,13 @@ def _shutdown_after_successful_training(trainer: Trainer) -> None:
         torch.distributed.destroy_process_group()
         logger.info("Process group destroyed")
 
+    # Exit without running interpreter teardown. With the local parquet dataset, the
+    # streaming generator is finalized after pyarrow is unloaded, which raises inside a
+    # C++ thread and aborts the process (SIGABRT) even though training succeeded.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)
+
 
 if __name__ == "__main__":
     # Read the name of the config from the environment variable, and load the config.
@@ -584,7 +592,13 @@ if __name__ == "__main__":
     trainer: Trainer | None = None
     try:
         config = get_config(CONFIG_NAME)
-        config.job.dump_folder = f"./outputs/{CONFIG_NAME}"
+        # Optional overrides so several runs of the same config (e.g. different node
+        # topologies) can write to separate folders.
+        output_root = os.environ.get("TORCHFEATHER_OUTPUT_ROOT", "./outputs")
+        run_name = os.environ.get("TORCHFEATHER_RUN_NAME", CONFIG_NAME)
+        config.job.dump_folder = os.path.join(output_root, run_name)
+        if "TORCHFEATHER_STEPS" in os.environ:
+            config.training.steps = int(os.environ["TORCHFEATHER_STEPS"])
         trainer = Trainer(config)
         trainer.train()
     except Exception:

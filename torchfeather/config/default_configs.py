@@ -201,4 +201,8 @@ config_map = {
 
 
 def get_config(name: str) -> JobConfig:
-    return config_map[name]()
+    # Imported here to avoid a circular import; tiny configs live in their own
+    # module so that `launch.sh <nodes> all` keeps scheduling only the configs above.
+    from torchfeather.config.tiny_configs import tiny_config_map
+
+    return {**config_map, **tiny_config_map}[name]()

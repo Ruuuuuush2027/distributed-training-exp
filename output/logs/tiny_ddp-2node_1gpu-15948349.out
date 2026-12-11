@@ -1,0 +1,320 @@
+run=tiny_ddp__2n1g nodes=b02-[15,20] head=b02-15:28349
+NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB
+NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB
+2026-12-09 12:40:35.790 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:88 - Building device mesh with parallelism: pp=1, dp_replicate=2, dp_shard=1, cp=1, tp=1, ep=1, etp=1
+2026-12-09 12:40:35.791 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:88 - Building device mesh with parallelism: pp=1, dp_replicate=2, dp_shard=1, cp=1, tp=1, ep=1, etp=1
+2026-12-09 12:40:35.932 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:142 - Successfully created meshes with active dimensions: ['batch', 'loss', 'dp_replicate']
+2026-12-09 12:40:35.932 | INFO     | torchfeather.distributed.parallel_dims:build_mesh:142 - Successfully created meshes with active dimensions: ['batch', 'loss', 'dp_replicate']
+2026-12-09 12:40:35.933 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Initial GC collection took 0.00 seconds
+2026-12-09 12:40:35.933 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Initial GC collection took 0.00 seconds
+2026-12-09 12:40:35.979 | INFO     | torchfeather.components.tokenizer:_load_tokenizer_from_path:43 - Loading tokenizer from tokenizer.json
+2026-12-09 12:40:35.978 | INFO     | torchfeather.components.tokenizer:_load_tokenizer_from_path:43 - Loading tokenizer from tokenizer.json
+2026-12-09 12:40:36.131 | INFO     | torchfeather.datasets.hf_datasets:_validate_dataset:66 - Preparing fineweb_local dataset from ./data/fineweb
+2026-12-09 12:40:36.132 | INFO     | torchfeather.datasets.hf_datasets:_validate_dataset:66 - Preparing fineweb_local dataset from ./data/fineweb
+2026-12-09 12:40:36.419 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:242 - Building logger
+2026-12-09 12:40:36.419 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:249 - Logging decision: should_log=True
+2026-12-09 12:40:36.419 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:242 - Building logger
+2026-12-09 12:40:36.419 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:249 - Logging decision: should_log=False
+2026-12-09 12:40:36.419 | DEBUG    | torchfeather.components.metrics:_build_metric_logger:252 - Returning BaseLogger due to should_log=False
+2026-12-09 12:40:36.420 | INFO     | torchfeather.components.metrics:build_device_memory_monitor:129 - CUDA capacity: NVIDIA A100-PCIE-40GB with 39.49GiB memory
+2026-12-09 12:40:36.420 | INFO     | torchfeather.model.model_args:get_nparams_and_flops:67 - Total parameter count: dense 110,498,816, sparse 14,610,432, active 115,377,152
+2026-12-09 12:40:36.421 | INFO     | __main__:__init__:144 - Model total parameters: 125,109,248
+2026-12-09 12:40:36.421 | INFO     | torchfeather.distributed.model_parallel:apply_ddp:29 - Applied DDP to the model
+2026-12-09 12:40:36.471 | INFO     | torchfeather.components.metrics:__init__:185 - Writing metrics to output/tiny_ddp__2n1g/metrics/20261209-2040/metrics.jsonl
+2026-12-09 12:40:36.473 | INFO     | torchfeather.components.metrics:build_device_memory_monitor:129 - CUDA capacity: NVIDIA A100-PCIE-40GB with 39.49GiB memory
+2026-12-09 12:40:36.473 | INFO     | torchfeather.model.model_args:get_nparams_and_flops:67 - Total parameter count: dense 110,498,816, sparse 14,610,432, active 115,377,152
+2026-12-09 12:40:36.474 | INFO     | __main__:__init__:144 - Model total parameters: 125,109,248
+2026-12-09 12:40:36.474 | INFO     | torchfeather.distributed.model_parallel:apply_ddp:29 - Applied DDP to the model
+2026-12-09 12:40:37.807 | INFO     | __main__:__init__:206 - Peak FLOPS used for computing MFU: 3.120e+14
+2026-12-09 12:40:37.807 | INFO     | __main__:__init__:206 - Peak FLOPS used for computing MFU: 3.120e+14
+2026-12-09 12:40:37.808 | INFO     | __main__:__init__:208 - CUDA memory usage for model: 0.48GiB(1.23%)
+2026-12-09 12:40:37.809 | INFO     | torchfeather.distributed.utils:maybe_enable_amp:204 - Mixed precision training is handled by AMP
+2026-12-09 12:40:37.809 | INFO     | __main__:__init__:252 - Trainer is initialized with local batch size 8, global batch size 16, gradient accumulation steps 1, sequence length 1024, total steps 400 (warmup 30)
+2026-12-09 12:40:37.809 | INFO     | __main__:train:490 - Training starts at step 1
+2026-12-09 12:40:37.808 | INFO     | __main__:__init__:208 - CUDA memory usage for model: 0.48GiB(1.23%)
+2026-12-09 12:40:37.809 | INFO     | torchfeather.distributed.utils:maybe_enable_amp:204 - Mixed precision training is handled by AMP
+2026-12-09 12:40:37.809 | INFO     | __main__:__init__:252 - Trainer is initialized with local batch size 8, global batch size 16, gradient accumulation steps 1, sequence length 1024, total steps 400 (warmup 30)
+2026-12-09 12:40:37.809 | INFO     | __main__:train:490 - Training starts at step 1
+/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+2026-12-09 12:40:40.829 | INFO     | torchfeather.components.metrics:log:368 - step:  1  loss: 12.0342  grad_norm:  0.2424  memory: 13.22GiB(33.47%)  tps: 1,858  tflops: 0.76  mfu: 0.24%
+2026-12-09 12:40:40.830 | INFO     | torchfeather.components.metrics:log:368 - step:  1  loss: 12.0342  grad_norm:  0.2424  memory: 13.22GiB(33.47%)  tps: 1,881  tflops: 0.77  mfu: 0.25%
+2026-12-09 12:40:40.830 | INFO     | torchfeather.distributed.utils:set_pg_timeouts:217 - Synchronizing and adjusting timeout for all ProcessGroups to 0:01:40
+2026-12-09 12:40:40.829 | INFO     | torchfeather.distributed.utils:set_pg_timeouts:217 - Synchronizing and adjusting timeout for all ProcessGroups to 0:01:40
+2026-12-09 12:40:41.598 | INFO     | torchfeather.components.metrics:log:368 - step:  5  loss: 11.9266  grad_norm:  0.2397  memory: 13.22GiB(33.48%)  tps: 42,676  tflops: 17.46  mfu: 5.60%
+2026-12-09 12:40:41.597 | INFO     | torchfeather.components.metrics:log:368 - step:  5  loss: 11.9266  grad_norm:  0.2397  memory: 13.22GiB(33.48%)  tps: 42,670  tflops: 17.46  mfu: 5.60%
+2026-12-09 12:40:42.545 | INFO     | torchfeather.components.metrics:log:368 - step: 10  loss: 11.5264  grad_norm:  0.3238  memory: 13.22GiB(33.48%)  tps: 43,233  tflops: 17.69  mfu: 5.67%
+2026-12-09 12:40:42.545 | INFO     | torchfeather.components.metrics:log:368 - step: 10  loss: 11.5264  grad_norm:  0.3238  memory: 13.22GiB(33.48%)  tps: 43,234  tflops: 17.69  mfu: 5.67%
+2026-12-09 12:40:43.523 | INFO     | torchfeather.components.metrics:log:368 - step: 15  loss:  9.4377  grad_norm:  0.7496  memory: 13.22GiB(33.48%)  tps: 41,890  tflops: 17.14  mfu: 5.49%
+2026-12-09 12:40:43.523 | INFO     | torchfeather.components.metrics:log:368 - step: 15  loss:  9.4377  grad_norm:  0.7496  memory: 13.22GiB(33.48%)  tps: 41,893  tflops: 17.14  mfu: 5.49%
+2026-12-09 12:40:44.586 | INFO     | torchfeather.components.metrics:log:368 - step: 20  loss:  8.5858  grad_norm:  0.5974  memory: 13.22GiB(33.48%)  tps: 38,559  tflops: 15.78  mfu: 5.06%
+2026-12-09 12:40:44.585 | INFO     | torchfeather.components.metrics:log:368 - step: 20  loss:  8.5858  grad_norm:  0.5974  memory: 13.22GiB(33.48%)  tps: 38,555  tflops: 15.77  mfu: 5.06%
+2026-12-09 12:40:45.534 | INFO     | torchfeather.components.metrics:log:368 - step: 25  loss:  7.9577  grad_norm:  0.4468  memory: 13.22GiB(33.48%)  tps: 43,187  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:40:45.535 | INFO     | torchfeather.components.metrics:log:368 - step: 25  loss:  7.9577  grad_norm:  0.4468  memory: 13.22GiB(33.48%)  tps: 43,189  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:40:46.503 | INFO     | torchfeather.components.metrics:log:368 - step: 30  loss:  7.3406  grad_norm:  0.4087  memory: 13.22GiB(33.48%)  tps: 42,267  tflops: 17.29  mfu: 5.54%
+2026-12-09 12:40:46.504 | INFO     | torchfeather.components.metrics:log:368 - step: 30  loss:  7.3406  grad_norm:  0.4087  memory: 13.22GiB(33.48%)  tps: 42,271  tflops: 17.30  mfu: 5.54%
+2026-12-09 12:40:47.446 | INFO     | torchfeather.components.metrics:log:368 - step: 35  loss:  7.7086  grad_norm:  0.3747  memory: 13.22GiB(33.48%)  tps: 43,458  tflops: 17.78  mfu: 5.70%
+2026-12-09 12:40:47.447 | INFO     | torchfeather.components.metrics:log:368 - step: 35  loss:  7.7086  grad_norm:  0.3747  memory: 13.22GiB(33.48%)  tps: 43,461  tflops: 17.78  mfu: 5.70%
+2026-12-09 12:40:48.400 | INFO     | torchfeather.components.metrics:log:368 - step: 40  loss:  7.3446  grad_norm:  0.3125  memory: 13.22GiB(33.48%)  tps: 42,957  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:40:48.401 | INFO     | torchfeather.components.metrics:log:368 - step: 40  loss:  7.3446  grad_norm:  0.3125  memory: 13.22GiB(33.48%)  tps: 42,964  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:40:49.358 | INFO     | torchfeather.components.metrics:log:368 - step: 45  loss:  7.4398  grad_norm:  0.3117  memory: 13.22GiB(33.48%)  tps: 42,795  tflops: 17.51  mfu: 5.61%
+2026-12-09 12:40:49.357 | INFO     | torchfeather.components.metrics:log:368 - step: 45  loss:  7.4398  grad_norm:  0.3117  memory: 13.22GiB(33.48%)  tps: 42,787  tflops: 17.51  mfu: 5.61%
+2026-12-09 12:40:50.024 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.01 seconds
+2026-12-09 12:40:50.027 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:40:50.308 | INFO     | torchfeather.components.metrics:log:368 - step: 50  loss:  7.1626  grad_norm:  0.2156  memory: 13.22GiB(33.48%)  tps: 43,082  tflops: 17.63  mfu: 5.65%
+2026-12-09 12:40:50.309 | INFO     | torchfeather.components.metrics:log:368 - step: 50  loss:  7.1626  grad_norm:  0.2156  memory: 13.22GiB(33.48%)  tps: 43,085  tflops: 17.63  mfu: 5.65%
+2026-12-09 12:40:51.303 | INFO     | torchfeather.components.metrics:log:368 - step: 55  loss:  7.1480  grad_norm:  0.3333  memory: 13.22GiB(33.48%)  tps: 41,186  tflops: 16.85  mfu: 5.40%
+2026-12-09 12:40:51.304 | INFO     | torchfeather.components.metrics:log:368 - step: 55  loss:  7.1480  grad_norm:  0.3333  memory: 13.22GiB(33.48%)  tps: 41,189  tflops: 16.85  mfu: 5.40%
+2026-12-09 12:40:52.240 | INFO     | torchfeather.components.metrics:log:368 - step: 60  loss:  7.2231  grad_norm:  0.3049  memory: 13.22GiB(33.48%)  tps: 43,791  tflops: 17.92  mfu: 5.74%
+2026-12-09 12:40:52.239 | INFO     | torchfeather.components.metrics:log:368 - step: 60  loss:  7.2231  grad_norm:  0.3049  memory: 13.22GiB(33.48%)  tps: 43,783  tflops: 17.91  mfu: 5.74%
+2026-12-09 12:40:53.212 | INFO     | torchfeather.components.metrics:log:368 - step: 65  loss:  7.0640  grad_norm:  0.3468  memory: 13.22GiB(33.48%)  tps: 42,153  tflops: 17.25  mfu: 5.53%
+2026-12-09 12:40:53.211 | INFO     | torchfeather.components.metrics:log:368 - step: 65  loss:  7.0640  grad_norm:  0.3468  memory: 13.22GiB(33.48%)  tps: 42,155  tflops: 17.25  mfu: 5.53%
+2026-12-09 12:40:54.152 | INFO     | torchfeather.components.metrics:log:368 - step: 70  loss:  6.9281  grad_norm:  0.2764  memory: 13.22GiB(33.48%)  tps: 43,551  tflops: 17.82  mfu: 5.71%
+2026-12-09 12:40:54.152 | INFO     | torchfeather.components.metrics:log:368 - step: 70  loss:  6.9281  grad_norm:  0.2764  memory: 13.22GiB(33.48%)  tps: 43,553  tflops: 17.82  mfu: 5.71%
+2026-12-09 12:40:55.099 | INFO     | torchfeather.components.metrics:log:368 - step: 75  loss:  7.0529  grad_norm:  0.3186  memory: 13.22GiB(33.48%)  tps: 43,231  tflops: 17.69  mfu: 5.67%
+2026-12-09 12:40:55.100 | INFO     | torchfeather.components.metrics:log:368 - step: 75  loss:  7.0529  grad_norm:  0.3186  memory: 13.22GiB(33.48%)  tps: 43,235  tflops: 17.69  mfu: 5.67%
+2026-12-09 12:40:56.056 | INFO     | torchfeather.components.metrics:log:368 - step: 80  loss:  7.1022  grad_norm:  0.2227  memory: 13.22GiB(33.48%)  tps: 42,836  tflops: 17.53  mfu: 5.62%
+2026-12-09 12:40:56.057 | INFO     | torchfeather.components.metrics:log:368 - step: 80  loss:  7.1022  grad_norm:  0.2227  memory: 13.22GiB(33.48%)  tps: 42,840  tflops: 17.53  mfu: 5.62%
+2026-12-09 12:40:57.022 | INFO     | torchfeather.components.metrics:log:368 - step: 85  loss:  6.9496  grad_norm:  0.3205  memory: 13.22GiB(33.48%)  tps: 42,442  tflops: 17.37  mfu: 5.57%
+2026-12-09 12:40:57.021 | INFO     | torchfeather.components.metrics:log:368 - step: 85  loss:  6.9496  grad_norm:  0.3205  memory: 13.22GiB(33.48%)  tps: 42,436  tflops: 17.36  mfu: 5.56%
+2026-12-09 12:40:58.012 | INFO     | torchfeather.components.metrics:log:368 - step: 90  loss:  7.0285  grad_norm:  0.3303  memory: 13.22GiB(33.48%)  tps: 41,367  tflops: 16.93  mfu: 5.42%
+2026-12-09 12:40:58.012 | INFO     | torchfeather.components.metrics:log:368 - step: 90  loss:  7.0285  grad_norm:  0.3303  memory: 13.22GiB(33.48%)  tps: 41,370  tflops: 16.93  mfu: 5.43%
+2026-12-09 12:40:58.995 | INFO     | torchfeather.components.metrics:log:368 - step: 95  loss:  6.6827  grad_norm:  0.4166  memory: 13.22GiB(33.48%)  tps: 41,668  tflops: 17.05  mfu: 5.46%
+2026-12-09 12:40:58.996 | INFO     | torchfeather.components.metrics:log:368 - step: 95  loss:  6.6827  grad_norm:  0.4166  memory: 13.22GiB(33.48%)  tps: 41,670  tflops: 17.05  mfu: 5.46%
+2026-12-09 12:40:59.664 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:40:59.669 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:40:59.961 | INFO     | torchfeather.components.metrics:log:368 - step: 100  loss:  6.7153  grad_norm:  0.3567  memory: 13.22GiB(33.48%)  tps: 42,429  tflops: 17.36  mfu: 5.56%
+2026-12-09 12:40:59.961 | INFO     | torchfeather.components.metrics:log:368 - step: 100  loss:  6.7153  grad_norm:  0.3567  memory: 13.22GiB(33.48%)  tps: 42,435  tflops: 17.36  mfu: 5.56%
+2026-12-09 12:41:00.902 | INFO     | torchfeather.components.metrics:log:368 - step: 105  loss:  6.6629  grad_norm:  0.2109  memory: 13.22GiB(33.48%)  tps: 43,571  tflops: 17.83  mfu: 5.71%
+2026-12-09 12:41:00.901 | INFO     | torchfeather.components.metrics:log:368 - step: 105  loss:  6.6629  grad_norm:  0.2109  memory: 13.22GiB(33.48%)  tps: 43,567  tflops: 17.83  mfu: 5.71%
+2026-12-09 12:41:01.919 | INFO     | torchfeather.components.metrics:log:368 - step: 110  loss:  6.5066  grad_norm:  0.1990  memory: 13.22GiB(33.48%)  tps: 40,238  tflops: 16.46  mfu: 5.28%
+2026-12-09 12:41:01.920 | INFO     | torchfeather.components.metrics:log:368 - step: 110  loss:  6.5066  grad_norm:  0.1990  memory: 13.22GiB(33.48%)  tps: 40,240  tflops: 16.46  mfu: 5.28%
+2026-12-09 12:41:02.861 | INFO     | torchfeather.components.metrics:log:368 - step: 115  loss:  6.9095  grad_norm:  0.1996  memory: 13.22GiB(33.48%)  tps: 43,482  tflops: 17.79  mfu: 5.70%
+2026-12-09 12:41:02.862 | INFO     | torchfeather.components.metrics:log:368 - step: 115  loss:  6.9095  grad_norm:  0.1996  memory: 13.22GiB(33.48%)  tps: 43,486  tflops: 17.79  mfu: 5.70%
+2026-12-09 12:41:03.823 | INFO     | torchfeather.components.metrics:log:368 - step: 120  loss:  6.5487  grad_norm:  0.2669  memory: 13.22GiB(33.48%)  tps: 42,640  tflops: 17.45  mfu: 5.59%
+2026-12-09 12:41:03.822 | INFO     | torchfeather.components.metrics:log:368 - step: 120  loss:  6.5487  grad_norm:  0.2669  memory: 13.22GiB(33.48%)  tps: 42,634  tflops: 17.44  mfu: 5.59%
+2026-12-09 12:41:04.804 | INFO     | torchfeather.components.metrics:log:368 - step: 125  loss:  7.1740  grad_norm:  0.4294  memory: 13.22GiB(33.48%)  tps: 41,767  tflops: 17.09  mfu: 5.48%
+2026-12-09 12:41:04.803 | INFO     | torchfeather.components.metrics:log:368 - step: 125  loss:  7.1740  grad_norm:  0.4294  memory: 13.22GiB(33.48%)  tps: 41,768  tflops: 17.09  mfu: 5.48%
+2026-12-09 12:41:05.750 | INFO     | torchfeather.components.metrics:log:368 - step: 130  loss:  6.9583  grad_norm:  0.2647  memory: 13.22GiB(33.48%)  tps: 43,321  tflops: 17.72  mfu: 5.68%
+2026-12-09 12:41:05.749 | INFO     | torchfeather.components.metrics:log:368 - step: 130  loss:  6.9583  grad_norm:  0.2647  memory: 13.22GiB(33.48%)  tps: 43,319  tflops: 17.72  mfu: 5.68%
+2026-12-09 12:41:06.691 | INFO     | torchfeather.components.metrics:log:368 - step: 135  loss:  6.4799  grad_norm:  0.1924  memory: 13.22GiB(33.48%)  tps: 43,542  tflops: 17.82  mfu: 5.71%
+2026-12-09 12:41:06.690 | INFO     | torchfeather.components.metrics:log:368 - step: 135  loss:  6.4799  grad_norm:  0.1924  memory: 13.22GiB(33.48%)  tps: 43,540  tflops: 17.81  mfu: 5.71%
+2026-12-09 12:41:07.689 | INFO     | torchfeather.components.metrics:log:368 - step: 140  loss:  6.6254  grad_norm:  0.3168  memory: 13.22GiB(33.48%)  tps: 41,062  tflops: 16.80  mfu: 5.38%
+2026-12-09 12:41:07.688 | INFO     | torchfeather.components.metrics:log:368 - step: 140  loss:  6.6254  grad_norm:  0.3168  memory: 13.22GiB(33.48%)  tps: 41,056  tflops: 16.80  mfu: 5.38%
+2026-12-09 12:41:08.685 | INFO     | torchfeather.components.metrics:log:368 - step: 145  loss:  6.5173  grad_norm:  0.2933  memory: 13.22GiB(33.48%)  tps: 41,132  tflops: 16.83  mfu: 5.39%
+2026-12-09 12:41:08.684 | INFO     | torchfeather.components.metrics:log:368 - step: 145  loss:  6.5173  grad_norm:  0.2933  memory: 13.22GiB(33.48%)  tps: 41,129  tflops: 16.83  mfu: 5.39%
+2026-12-09 12:41:09.334 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:09.338 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:09.628 | INFO     | torchfeather.components.metrics:log:368 - step: 150  loss:  6.3654  grad_norm:  0.2424  memory: 13.22GiB(33.48%)  tps: 43,433  tflops: 17.77  mfu: 5.70%
+2026-12-09 12:41:09.628 | INFO     | torchfeather.components.metrics:log:368 - step: 150  loss:  6.3654  grad_norm:  0.2424  memory: 13.22GiB(33.48%)  tps: 43,434  tflops: 17.77  mfu: 5.70%
+2026-12-09 12:41:10.580 | INFO     | torchfeather.components.metrics:log:368 - step: 155  loss:  6.4235  grad_norm:  0.2992  memory: 13.22GiB(33.48%)  tps: 43,021  tflops: 17.60  mfu: 5.64%
+2026-12-09 12:41:10.581 | INFO     | torchfeather.components.metrics:log:368 - step: 155  loss:  6.4235  grad_norm:  0.2992  memory: 13.22GiB(33.48%)  tps: 43,024  tflops: 17.60  mfu: 5.64%
+2026-12-09 12:41:11.546 | INFO     | torchfeather.components.metrics:log:368 - step: 160  loss:  6.6771  grad_norm:  0.3977  memory: 13.22GiB(33.48%)  tps: 42,469  tflops: 17.38  mfu: 5.57%
+2026-12-09 12:41:11.545 | INFO     | torchfeather.components.metrics:log:368 - step: 160  loss:  6.6771  grad_norm:  0.3977  memory: 13.22GiB(33.48%)  tps: 42,465  tflops: 17.37  mfu: 5.57%
+2026-12-09 12:41:12.493 | INFO     | torchfeather.components.metrics:log:368 - step: 165  loss:  6.4383  grad_norm:  0.5653  memory: 13.22GiB(33.48%)  tps: 43,208  tflops: 17.68  mfu: 5.67%
+2026-12-09 12:41:12.494 | INFO     | torchfeather.components.metrics:log:368 - step: 165  loss:  6.4383  grad_norm:  0.5653  memory: 13.22GiB(33.48%)  tps: 43,210  tflops: 17.68  mfu: 5.67%
+2026-12-09 12:41:13.442 | INFO     | torchfeather.components.metrics:log:368 - step: 170  loss:  6.4149  grad_norm:  0.1907  memory: 13.22GiB(33.48%)  tps: 43,167  tflops: 17.66  mfu: 5.66%
+2026-12-09 12:41:13.443 | INFO     | torchfeather.components.metrics:log:368 - step: 170  loss:  6.4149  grad_norm:  0.1907  memory: 13.22GiB(33.48%)  tps: 43,171  tflops: 17.66  mfu: 5.66%
+2026-12-09 12:41:14.391 | INFO     | torchfeather.components.metrics:log:368 - step: 175  loss:  6.4980  grad_norm:  0.1951  memory: 13.22GiB(33.48%)  tps: 43,163  tflops: 17.66  mfu: 5.66%
+2026-12-09 12:41:14.392 | INFO     | torchfeather.components.metrics:log:368 - step: 175  loss:  6.4980  grad_norm:  0.1951  memory: 13.22GiB(33.48%)  tps: 43,173  tflops: 17.66  mfu: 5.66%
+2026-12-09 12:41:15.350 | INFO     | torchfeather.components.metrics:log:368 - step: 180  loss:  6.5063  grad_norm:  0.1908  memory: 13.22GiB(33.48%)  tps: 42,762  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:15.350 | INFO     | torchfeather.components.metrics:log:368 - step: 180  loss:  6.5063  grad_norm:  0.1908  memory: 13.22GiB(33.48%)  tps: 42,756  tflops: 17.49  mfu: 5.61%
+2026-12-09 12:41:16.317 | INFO     | torchfeather.components.metrics:log:368 - step: 185  loss:  6.4235  grad_norm:  0.2230  memory: 13.22GiB(33.48%)  tps: 42,388  tflops: 17.34  mfu: 5.56%
+2026-12-09 12:41:16.316 | INFO     | torchfeather.components.metrics:log:368 - step: 185  loss:  6.4235  grad_norm:  0.2230  memory: 13.22GiB(33.48%)  tps: 42,385  tflops: 17.34  mfu: 5.56%
+2026-12-09 12:41:17.284 | INFO     | torchfeather.components.metrics:log:368 - step: 190  loss:  6.4426  grad_norm:  0.2305  memory: 13.22GiB(33.48%)  tps: 42,329  tflops: 17.32  mfu: 5.55%
+2026-12-09 12:41:17.285 | INFO     | torchfeather.components.metrics:log:368 - step: 190  loss:  6.4426  grad_norm:  0.2305  memory: 13.22GiB(33.48%)  tps: 42,325  tflops: 17.32  mfu: 5.55%
+2026-12-09 12:41:18.231 | INFO     | torchfeather.components.metrics:log:368 - step: 195  loss:  6.2880  grad_norm:  0.2166  memory: 13.22GiB(33.48%)  tps: 43,327  tflops: 17.73  mfu: 5.68%
+2026-12-09 12:41:18.230 | INFO     | torchfeather.components.metrics:log:368 - step: 195  loss:  6.2880  grad_norm:  0.2166  memory: 13.22GiB(33.48%)  tps: 43,322  tflops: 17.73  mfu: 5.68%
+2026-12-09 12:41:18.887 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:18.892 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:19.172 | INFO     | torchfeather.components.metrics:log:368 - step: 200  loss:  7.0304  grad_norm:  0.3105  memory: 13.22GiB(33.48%)  tps: 43,503  tflops: 17.80  mfu: 5.70%
+2026-12-09 12:41:19.173 | INFO     | torchfeather.components.metrics:log:368 - step: 200  loss:  7.0304  grad_norm:  0.3105  memory: 13.22GiB(33.48%)  tps: 43,505  tflops: 17.80  mfu: 5.71%
+2026-12-09 12:41:20.121 | INFO     | torchfeather.components.metrics:log:368 - step: 205  loss:  6.4787  grad_norm:  0.1984  memory: 13.22GiB(33.48%)  tps: 43,220  tflops: 17.68  mfu: 5.67%
+2026-12-09 12:41:20.120 | INFO     | torchfeather.components.metrics:log:368 - step: 205  loss:  6.4787  grad_norm:  0.1984  memory: 13.22GiB(33.48%)  tps: 43,215  tflops: 17.68  mfu: 5.67%
+2026-12-09 12:41:21.074 | INFO     | torchfeather.components.metrics:log:368 - step: 210  loss:  6.4087  grad_norm:  0.2096  memory: 13.22GiB(33.48%)  tps: 42,966  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:41:21.073 | INFO     | torchfeather.components.metrics:log:368 - step: 210  loss:  6.4087  grad_norm:  0.2096  memory: 13.22GiB(33.48%)  tps: 42,962  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:41:22.035 | INFO     | torchfeather.components.metrics:log:368 - step: 215  loss:  6.1251  grad_norm:  0.1770  memory: 13.22GiB(33.48%)  tps: 42,617  tflops: 17.44  mfu: 5.59%
+2026-12-09 12:41:22.036 | INFO     | torchfeather.components.metrics:log:368 - step: 215  loss:  6.1251  grad_norm:  0.1770  memory: 13.22GiB(33.48%)  tps: 42,620  tflops: 17.44  mfu: 5.59%
+2026-12-09 12:41:23.009 | INFO     | torchfeather.components.metrics:log:368 - step: 220  loss:  6.8284  grad_norm:  0.3874  memory: 13.22GiB(33.48%)  tps: 42,040  tflops: 17.20  mfu: 5.51%
+2026-12-09 12:41:23.010 | INFO     | torchfeather.components.metrics:log:368 - step: 220  loss:  6.8284  grad_norm:  0.3874  memory: 13.22GiB(33.48%)  tps: 42,045  tflops: 17.20  mfu: 5.51%
+2026-12-09 12:41:23.955 | INFO     | torchfeather.components.metrics:log:368 - step: 225  loss:  6.5590  grad_norm:  0.2402  memory: 13.22GiB(33.48%)  tps: 43,340  tflops: 17.73  mfu: 5.68%
+2026-12-09 12:41:23.956 | INFO     | torchfeather.components.metrics:log:368 - step: 225  loss:  6.5590  grad_norm:  0.2402  memory: 13.22GiB(33.48%)  tps: 43,343  tflops: 17.73  mfu: 5.68%
+2026-12-09 12:41:24.903 | INFO     | torchfeather.components.metrics:log:368 - step: 230  loss:  6.2840  grad_norm:  0.1581  memory: 13.22GiB(33.48%)  tps: 43,187  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:41:24.904 | INFO     | torchfeather.components.metrics:log:368 - step: 230  loss:  6.2840  grad_norm:  0.1581  memory: 13.22GiB(33.48%)  tps: 43,192  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:41:25.862 | INFO     | torchfeather.components.metrics:log:368 - step: 235  loss:  6.1722  grad_norm:  0.2148  memory: 13.22GiB(33.48%)  tps: 42,766  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:25.862 | INFO     | torchfeather.components.metrics:log:368 - step: 235  loss:  6.1722  grad_norm:  0.2148  memory: 13.22GiB(33.48%)  tps: 42,761  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:26.815 | INFO     | torchfeather.components.metrics:log:368 - step: 240  loss:  6.3058  grad_norm:  0.1864  memory: 13.22GiB(33.48%)  tps: 43,030  tflops: 17.61  mfu: 5.64%
+2026-12-09 12:41:26.814 | INFO     | torchfeather.components.metrics:log:368 - step: 240  loss:  6.3058  grad_norm:  0.1864  memory: 13.22GiB(33.48%)  tps: 43,027  tflops: 17.60  mfu: 5.64%
+2026-12-09 12:41:27.800 | INFO     | torchfeather.components.metrics:log:368 - step: 245  loss:  6.0694  grad_norm:  0.2091  memory: 13.22GiB(33.48%)  tps: 41,569  tflops: 17.01  mfu: 5.45%
+2026-12-09 12:41:27.800 | INFO     | torchfeather.components.metrics:log:368 - step: 245  loss:  6.0694  grad_norm:  0.2091  memory: 13.22GiB(33.48%)  tps: 41,564  tflops: 17.01  mfu: 5.45%
+2026-12-09 12:41:28.455 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:28.461 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:28.744 | INFO     | torchfeather.components.metrics:log:368 - step: 250  loss:  6.2931  grad_norm:  0.2027  memory: 13.22GiB(33.48%)  tps: 43,362  tflops: 17.74  mfu: 5.69%
+2026-12-09 12:41:28.745 | INFO     | torchfeather.components.metrics:log:368 - step: 250  loss:  6.2931  grad_norm:  0.2027  memory: 13.22GiB(33.48%)  tps: 43,365  tflops: 17.74  mfu: 5.69%
+2026-12-09 12:41:29.703 | INFO     | torchfeather.components.metrics:log:368 - step: 255  loss:  6.2025  grad_norm:  0.2202  memory: 13.22GiB(33.48%)  tps: 42,772  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:29.702 | INFO     | torchfeather.components.metrics:log:368 - step: 255  loss:  6.2025  grad_norm:  0.2202  memory: 13.22GiB(33.48%)  tps: 42,769  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:30.641 | INFO     | torchfeather.components.metrics:log:368 - step: 260  loss:  6.3393  grad_norm:  0.1957  memory: 13.22GiB(33.48%)  tps: 43,668  tflops: 17.87  mfu: 5.73%
+2026-12-09 12:41:30.641 | INFO     | torchfeather.components.metrics:log:368 - step: 260  loss:  6.3393  grad_norm:  0.1957  memory: 13.22GiB(33.48%)  tps: 43,663  tflops: 17.86  mfu: 5.73%
+2026-12-09 12:41:31.603 | INFO     | torchfeather.components.metrics:log:368 - step: 265  loss:  6.2294  grad_norm:  0.2133  memory: 13.22GiB(33.48%)  tps: 42,584  tflops: 17.42  mfu: 5.58%
+2026-12-09 12:41:31.604 | INFO     | torchfeather.components.metrics:log:368 - step: 265  loss:  6.2294  grad_norm:  0.2133  memory: 13.22GiB(33.48%)  tps: 42,585  tflops: 17.42  mfu: 5.58%
+2026-12-09 12:41:32.560 | INFO     | torchfeather.components.metrics:log:368 - step: 270  loss:  6.4080  grad_norm:  0.2902  memory: 13.22GiB(33.48%)  tps: 42,819  tflops: 17.52  mfu: 5.62%
+2026-12-09 12:41:32.560 | INFO     | torchfeather.components.metrics:log:368 - step: 270  loss:  6.4080  grad_norm:  0.2902  memory: 13.22GiB(33.48%)  tps: 42,823  tflops: 17.52  mfu: 5.62%
+2026-12-09 12:41:33.510 | INFO     | torchfeather.components.metrics:log:368 - step: 275  loss:  7.5668  grad_norm:  0.5562  memory: 13.22GiB(33.48%)  tps: 43,124  tflops: 17.64  mfu: 5.66%
+2026-12-09 12:41:33.511 | INFO     | torchfeather.components.metrics:log:368 - step: 275  loss:  7.5668  grad_norm:  0.5562  memory: 13.22GiB(33.48%)  tps: 43,128  tflops: 17.65  mfu: 5.66%
+2026-12-09 12:41:34.471 | INFO     | torchfeather.components.metrics:log:368 - step: 280  loss:  6.2772  grad_norm:  0.2017  memory: 13.22GiB(33.48%)  tps: 42,676  tflops: 17.46  mfu: 5.60%
+2026-12-09 12:41:34.470 | INFO     | torchfeather.components.metrics:log:368 - step: 280  loss:  6.2772  grad_norm:  0.2017  memory: 13.22GiB(33.48%)  tps: 42,672  tflops: 17.46  mfu: 5.60%
+2026-12-09 12:41:35.423 | INFO     | torchfeather.components.metrics:log:368 - step: 285  loss:  6.5920  grad_norm:  0.1822  memory: 13.22GiB(33.48%)  tps: 43,021  tflops: 17.60  mfu: 5.64%
+2026-12-09 12:41:35.422 | INFO     | torchfeather.components.metrics:log:368 - step: 285  loss:  6.5920  grad_norm:  0.1822  memory: 13.22GiB(33.48%)  tps: 43,018  tflops: 17.60  mfu: 5.64%
+2026-12-09 12:41:36.369 | INFO     | torchfeather.components.metrics:log:368 - step: 290  loss:  6.1286  grad_norm:  0.1910  memory: 13.22GiB(33.48%)  tps: 43,299  tflops: 17.72  mfu: 5.68%
+2026-12-09 12:41:36.369 | INFO     | torchfeather.components.metrics:log:368 - step: 290  loss:  6.1286  grad_norm:  0.1910  memory: 13.22GiB(33.48%)  tps: 43,298  tflops: 17.72  mfu: 5.68%
+2026-12-09 12:41:37.317 | INFO     | torchfeather.components.metrics:log:368 - step: 295  loss:  6.3307  grad_norm:  0.1816  memory: 13.22GiB(33.48%)  tps: 43,255  tflops: 17.70  mfu: 5.67%
+2026-12-09 12:41:37.316 | INFO     | torchfeather.components.metrics:log:368 - step: 295  loss:  6.3307  grad_norm:  0.1816  memory: 13.22GiB(33.48%)  tps: 43,254  tflops: 17.70  mfu: 5.67%
+2026-12-09 12:41:37.975 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:37.980 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:38.274 | INFO     | torchfeather.components.metrics:log:368 - step: 300  loss:  6.1703  grad_norm:  0.1938  memory: 13.22GiB(33.48%)  tps: 42,760  tflops: 17.50  mfu: 5.61%
+2026-12-09 12:41:38.275 | INFO     | torchfeather.components.metrics:log:368 - step: 300  loss:  6.1703  grad_norm:  0.1938  memory: 13.22GiB(33.48%)  tps: 42,758  tflops: 17.49  mfu: 5.61%
+2026-12-09 12:41:39.224 | INFO     | torchfeather.components.metrics:log:368 - step: 305  loss:  6.2273  grad_norm:  0.1822  memory: 13.22GiB(33.48%)  tps: 43,187  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:41:39.223 | INFO     | torchfeather.components.metrics:log:368 - step: 305  loss:  6.2273  grad_norm:  0.1822  memory: 13.22GiB(33.48%)  tps: 43,176  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:41:40.192 | INFO     | torchfeather.components.metrics:log:368 - step: 310  loss:  6.1551  grad_norm:  0.1720  memory: 13.22GiB(33.48%)  tps: 42,313  tflops: 17.31  mfu: 5.55%
+2026-12-09 12:41:40.191 | INFO     | torchfeather.components.metrics:log:368 - step: 310  loss:  6.1551  grad_norm:  0.1720  memory: 13.22GiB(33.48%)  tps: 42,317  tflops: 17.31  mfu: 5.55%
+2026-12-09 12:41:41.146 | INFO     | torchfeather.components.metrics:log:368 - step: 315  loss:  5.9452  grad_norm:  0.1864  memory: 13.22GiB(33.48%)  tps: 42,901  tflops: 17.55  mfu: 5.63%
+2026-12-09 12:41:41.147 | INFO     | torchfeather.components.metrics:log:368 - step: 315  loss:  5.9452  grad_norm:  0.1864  memory: 13.22GiB(33.48%)  tps: 42,903  tflops: 17.55  mfu: 5.63%
+2026-12-09 12:41:42.096 | INFO     | torchfeather.components.metrics:log:368 - step: 320  loss:  5.9394  grad_norm:  0.1657  memory: 13.22GiB(33.48%)  tps: 43,178  tflops: 17.67  mfu: 5.66%
+2026-12-09 12:41:42.095 | INFO     | torchfeather.components.metrics:log:368 - step: 320  loss:  5.9394  grad_norm:  0.1657  memory: 13.22GiB(33.48%)  tps: 43,170  tflops: 17.66  mfu: 5.66%
+2026-12-09 12:41:43.049 | INFO     | torchfeather.components.metrics:log:368 - step: 325  loss:  6.1815  grad_norm:  0.1887  memory: 13.22GiB(33.48%)  tps: 42,970  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:41:43.050 | INFO     | torchfeather.components.metrics:log:368 - step: 325  loss:  6.1815  grad_norm:  0.1887  memory: 13.22GiB(33.48%)  tps: 42,969  tflops: 17.58  mfu: 5.63%
+2026-12-09 12:41:44.019 | INFO     | torchfeather.components.metrics:log:368 - step: 330  loss:  5.8958  grad_norm:  0.2746  memory: 13.22GiB(33.48%)  tps: 42,237  tflops: 17.28  mfu: 5.54%
+2026-12-09 12:41:44.020 | INFO     | torchfeather.components.metrics:log:368 - step: 330  loss:  5.8958  grad_norm:  0.2746  memory: 13.22GiB(33.48%)  tps: 42,245  tflops: 17.28  mfu: 5.54%
+2026-12-09 12:41:45.037 | INFO     | torchfeather.components.metrics:log:368 - step: 335  loss:  6.0373  grad_norm:  0.2324  memory: 13.22GiB(33.48%)  tps: 40,221  tflops: 16.46  mfu: 5.27%
+2026-12-09 12:41:45.038 | INFO     | torchfeather.components.metrics:log:368 - step: 335  loss:  6.0373  grad_norm:  0.2324  memory: 13.22GiB(33.48%)  tps: 40,224  tflops: 16.46  mfu: 5.27%
+2026-12-09 12:41:45.963 | INFO     | torchfeather.components.metrics:log:368 - step: 340  loss:  6.1844  grad_norm:  0.2758  memory: 13.22GiB(33.48%)  tps: 44,307  tflops: 18.13  mfu: 5.81%
+2026-12-09 12:41:45.962 | INFO     | torchfeather.components.metrics:log:368 - step: 340  loss:  6.1844  grad_norm:  0.2758  memory: 13.22GiB(33.48%)  tps: 44,301  tflops: 18.13  mfu: 5.81%
+2026-12-09 12:41:46.936 | INFO     | torchfeather.components.metrics:log:368 - step: 345  loss:  6.2465  grad_norm:  0.1798  memory: 13.22GiB(33.48%)  tps: 42,073  tflops: 17.21  mfu: 5.52%
+2026-12-09 12:41:46.937 | INFO     | torchfeather.components.metrics:log:368 - step: 345  loss:  6.2465  grad_norm:  0.1798  memory: 13.22GiB(33.48%)  tps: 42,076  tflops: 17.22  mfu: 5.52%
+2026-12-09 12:41:47.588 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:47.595 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:47.879 | INFO     | torchfeather.components.metrics:log:368 - step: 350  loss:  5.9760  grad_norm:  0.2094  memory: 13.22GiB(33.48%)  tps: 43,449  tflops: 17.78  mfu: 5.70%
+2026-12-09 12:41:47.880 | INFO     | torchfeather.components.metrics:log:368 - step: 350  loss:  5.9760  grad_norm:  0.2094  memory: 13.22GiB(33.48%)  tps: 43,454  tflops: 17.78  mfu: 5.70%
+2026-12-09 12:41:48.818 | INFO     | torchfeather.components.metrics:log:368 - step: 355  loss:  5.9925  grad_norm:  0.1630  memory: 13.22GiB(33.48%)  tps: 43,670  tflops: 17.87  mfu: 5.73%
+2026-12-09 12:41:48.818 | INFO     | torchfeather.components.metrics:log:368 - step: 355  loss:  5.9925  grad_norm:  0.1630  memory: 13.22GiB(33.48%)  tps: 43,648  tflops: 17.86  mfu: 5.72%
+2026-12-09 12:41:49.769 | INFO     | torchfeather.components.metrics:log:368 - step: 360  loss:  6.7924  grad_norm:  0.2129  memory: 13.22GiB(33.48%)  tps: 43,110  tflops: 17.64  mfu: 5.65%
+2026-12-09 12:41:49.768 | INFO     | torchfeather.components.metrics:log:368 - step: 360  loss:  6.7924  grad_norm:  0.2129  memory: 13.22GiB(33.48%)  tps: 43,125  tflops: 17.64  mfu: 5.66%
+2026-12-09 12:41:50.723 | INFO     | torchfeather.components.metrics:log:368 - step: 365  loss:  6.0788  grad_norm:  0.1508  memory: 13.22GiB(33.48%)  tps: 42,906  tflops: 17.56  mfu: 5.63%
+2026-12-09 12:41:50.723 | INFO     | torchfeather.components.metrics:log:368 - step: 365  loss:  6.0788  grad_norm:  0.1508  memory: 13.22GiB(33.48%)  tps: 42,910  tflops: 17.56  mfu: 5.63%
+2026-12-09 12:41:51.674 | INFO     | torchfeather.components.metrics:log:368 - step: 370  loss:  6.1281  grad_norm:  0.2019  memory: 13.22GiB(33.48%)  tps: 43,081  tflops: 17.63  mfu: 5.65%
+2026-12-09 12:41:51.674 | INFO     | torchfeather.components.metrics:log:368 - step: 370  loss:  6.1281  grad_norm:  0.2019  memory: 13.22GiB(33.48%)  tps: 43,084  tflops: 17.63  mfu: 5.65%
+2026-12-09 12:41:52.635 | INFO     | torchfeather.components.metrics:log:368 - step: 375  loss:  6.3239  grad_norm:  0.6375  memory: 13.22GiB(33.48%)  tps: 42,627  tflops: 17.44  mfu: 5.59%
+2026-12-09 12:41:52.636 | INFO     | torchfeather.components.metrics:log:368 - step: 375  loss:  6.3239  grad_norm:  0.6375  memory: 13.22GiB(33.48%)  tps: 42,632  tflops: 17.44  mfu: 5.59%
+2026-12-09 12:41:53.578 | INFO     | torchfeather.components.metrics:log:368 - step: 380  loss:  6.0379  grad_norm:  0.1528  memory: 13.22GiB(33.48%)  tps: 43,438  tflops: 17.77  mfu: 5.70%
+2026-12-09 12:41:53.579 | INFO     | torchfeather.components.metrics:log:368 - step: 380  loss:  6.0379  grad_norm:  0.1528  memory: 13.22GiB(33.48%)  tps: 43,443  tflops: 17.77  mfu: 5.70%
+2026-12-09 12:41:54.552 | INFO     | torchfeather.components.metrics:log:368 - step: 385  loss:  6.3127  grad_norm:  0.2020  memory: 13.22GiB(33.48%)  tps: 42,120  tflops: 17.23  mfu: 5.52%
+2026-12-09 12:41:54.551 | INFO     | torchfeather.components.metrics:log:368 - step: 385  loss:  6.3127  grad_norm:  0.2020  memory: 13.22GiB(33.48%)  tps: 42,117  tflops: 17.23  mfu: 5.52%
+2026-12-09 12:41:55.489 | INFO     | torchfeather.components.metrics:log:368 - step: 390  loss:  6.2079  grad_norm:  0.1535  memory: 13.22GiB(33.48%)  tps: 43,687  tflops: 17.87  mfu: 5.73%
+2026-12-09 12:41:55.489 | INFO     | torchfeather.components.metrics:log:368 - step: 390  loss:  6.2079  grad_norm:  0.1535  memory: 13.22GiB(33.48%)  tps: 43,690  tflops: 17.88  mfu: 5.73%
+2026-12-09 12:41:56.436 | INFO     | torchfeather.components.metrics:log:368 - step: 395  loss:  6.1022  grad_norm:  0.1583  memory: 13.22GiB(33.48%)  tps: 43,265  tflops: 17.70  mfu: 5.67%
+2026-12-09 12:41:56.436 | INFO     | torchfeather.components.metrics:log:368 - step: 395  loss:  6.1022  grad_norm:  0.1583  memory: 13.22GiB(33.48%)  tps: 43,269  tflops: 17.70  mfu: 5.67%
+2026-12-09 12:41:57.116 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:57.120 | INFO     | torchfeather.tools.utils:collect:25 - [GC] Performing periodic GC collection took 0.00 seconds
+2026-12-09 12:41:57.408 | INFO     | torchfeather.components.metrics:log:368 - step: 400  loss:  5.9106  grad_norm:  0.3080  memory: 13.22GiB(33.48%)  tps: 42,134  tflops: 17.24  mfu: 5.53%
+2026-12-09 12:41:57.409 | INFO     | torchfeather.components.metrics:log:368 - step: 400  loss:  5.9106  grad_norm:  0.3080  memory: 13.22GiB(33.48%)  tps: 42,136  tflops: 17.24  mfu: 5.53%
+2026-12-09 12:41:57.408 | INFO     | __main__:_arm_successful_shutdown_watchdog:558 - Arming post-training shutdown watchdog (SIGALRM) for 30 seconds
+2026-12-09 12:41:57.409 | INFO     | __main__:train:536 - Sleeping 2 seconds for other ranks to complete
+2026-12-09 12:41:57.466 | INFO     | __main__:_shutdown_after_successful_training:575 - Process group destroyed
+Exception ignored in: <generator object Parquet._generate_tables at 0x7fcdf27a1a60>
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/datasets/packaged_modules/parquet/parquet.py", line 182, in _generate_tables
+AttributeError: 'NoneType' object has no attribute 'ArrowInvalid'
+terminate called without an active exception
+Fatal Python error: Aborted
+
+Current thread 0x00007fcdd3ffd700 (most recent call first):
+  <no Python frame>
+
+Thread 0x00007fcf2cc49740 (most recent call first):
+  <no Python frame>
+E1209 12:41:58.222000 830174 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: -6) local_rank: 0 (pid: 830379) of binary: /scratch1/mojiang/distributed-training-exp/.venv/bin/python
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+=======================================================
+torchfeather.train FAILED
+-------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+-------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-09_12:41:58
+  host      : b02-20.hpc.usc.edu
+  rank      : 1 (local_rank: 0)
+  exitcode  : -6 (pid: 830379)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 830379
+=======================================================
+2026-12-09 12:41:59.409 | INFO     | __main__:train:538 - Training completed
+2026-12-09 12:41:59.409 | INFO     | __main__:_arm_successful_shutdown_watchdog:558 - Arming post-training shutdown watchdog (SIGALRM) for 30 seconds
+2026-12-09 12:41:59.465 | INFO     | __main__:_shutdown_after_successful_training:575 - Process group destroyed
+Exception ignored in: <generator object Parquet._generate_tables at 0x7fecfc81cf60>
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/datasets/packaged_modules/parquet/parquet.py", line 182, in _generate_tables
+AttributeError: 'NoneType' object has no attribute 'ArrowInvalid'
+terminate called without an active exception
+Fatal Python error: Aborted
+
+Current thread 0x00007fecdffff700 (most recent call first):
+  <no Python frame>
+
+Thread 0x00007fee36c94740 (most recent call first):
+  <no Python frame>
+E1209 12:42:00.086000 1383833 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: -6) local_rank: 0 (pid: 1384039) of binary: /scratch1/mojiang/distributed-training-exp/.venv/bin/python
+Traceback (most recent call last):
+  File "/scratch1/mojiang/distributed-training-exp/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch1/mojiang/distributed-training-exp/.venv/lib64/python3.12/site-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+========================================================
+torchfeather.train FAILED
+--------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+--------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-09_12:42:00
+  host      : b02-15.hpc.usc.edu
+  rank      : 0 (local_rank: 0)
+  exitcode  : -6 (pid: 1384039)
+  error_file: <N/A>
+  traceback : Signal 6 (SIGABRT) received by PID 1384039
+========================================================
+srun: error: b02-15: task 0: Exited with exit code 1
+srun: Terminating StepId=15948349.1
+srun: error: b02-20: task 1: Exited with exit code 1

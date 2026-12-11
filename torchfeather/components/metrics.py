@@ -1,3 +1,4 @@
+import json
 import os
 import time
 from collections import namedtuple
@@ -171,6 +172,46 @@ class WandBLogger(BaseLogger):
             self.wandb.finish()
 
 
+class JsonlLogger(BaseLogger):
+    """Appends scalar metrics to `<log_dir>/metrics.jsonl`, one JSON object per logged step.
+
+    Per-parameter norms are skipped to keep the file small; they still go to WandB.
+    """
+
+    def __init__(self, log_dir: str):
+        os.makedirs(log_dir, exist_ok=True)
+        self.path = os.path.join(log_dir, "metrics.jsonl")
+        self._file = open(self.path, "a", buffering=1)
+        logger.info(f"Writing metrics to {self.path}")
+
+    def log(self, metrics: dict[str, Any], step: int) -> None:
+        record = {"step": step, "time": time.time()}
+        for k, v in metrics.items():
+            if k.startswith(("param_norms/", "param_grad_norms/")):
+                continue
+            if isinstance(v, torch.Tensor):
+                v = v.item()
+            record[k] = v
+        self._file.write(json.dumps(record) + "\n")
+
+    def close(self) -> None:
+        if not self._file.closed:
+            self._file.close()
+
+
+class LoggerGroup(BaseLogger):
+    def __init__(self, loggers: list[BaseLogger]):
+        self.loggers = loggers
+
+    def log(self, metrics: dict[str, Any], step: int) -> None:
+        for lg in self.loggers:
+            lg.log(metrics, step)
+
+    def close(self) -> None:
+        for lg in self.loggers:
+            lg.close()
+
+
 def _get_metrics_rank(
     parallel_dims: ParallelDims,
     job_config: JobConfig,
@@ -222,8 +263,11 @@ def _build_metric_logger(
             base_log_dir, f"rank_{torch.distributed.get_rank()}"
         )
 
-    wandb_logger = WandBLogger(base_log_dir, job_config, tag)
-    return wandb_logger
+    loggers: list[BaseLogger] = [JsonlLogger(base_log_dir)]
+    # Set WANDB_MODE=disabled to skip WandB entirely (e.g. for quick local experiments).
+    if os.getenv("WANDB_MODE", "").lower() != "disabled":
+        loggers.append(WandBLogger(base_log_dir, job_config, tag))
+    return LoggerGroup(loggers)
 
 
 class MetricsProcessor:

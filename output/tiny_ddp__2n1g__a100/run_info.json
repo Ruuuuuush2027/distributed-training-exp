@@ -1,0 +1,18 @@
+{
+  "config": "tiny_ddp",
+  "topology": "2n1g",
+  "gpu_type": "a100",
+  "exit_code": 1,
+  "note": "all 400 steps completed; process aborted during interpreter shutdown (fixed afterwards); run_info backfilled",
+  "nodes": 2,
+  "gpus_per_node": 1,
+  "nodelist": "b02-[15,20]",
+  "slurm_job_id": "15948349",
+  "gpu_name": "NVIDIA A100-PCIE-40GB",
+  "gpus": [
+    "NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB",
+    "NVIDIA A100-PCIE-40GB, 580.159.04, 40960 MiB"
+  ],
+  "wall_time_s": null,
+  "nccl_transport": "NET/IB"
+}
