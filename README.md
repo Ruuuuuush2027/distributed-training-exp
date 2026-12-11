@@ -1,6 +1,6 @@
 # TorchFeather
 
-TorchFeather is a distributed training framework derived from [TorchTitan](https://github.com/pytorch/torchtitan). We implemented this toy project to practice distributed concepts for class CSCI 596.
+TorchFeather is a distributed training framework derived from [TorchTitan](https://github.com/pytorch/torchtitan). We implemented this toy project to practice distributed concepts for class CSCI 596. It follows the final project's Programming option: a parallel program on a subject covered in the class, parallel computing. Training one model on several GPUs relies on the same collective communication operations as MPI (all-reduce, all-gather, reduce-scatter and all-to-all), and the runs were launched with Slurm across multiple nodes of USC CARC's Discovery cluster. The project also meant learning a new toolset, PyTorch distributed with the NCCL communication library, as the project guidelines encourage.
 
 ## Experiment results: multi-node runs on USC CARC Discovery
 
